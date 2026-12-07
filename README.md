@@ -18,10 +18,10 @@ A full-stack real-time stock market dashboard with AI-powered predictions, risk 
 
 ### Interactive Dashboard
 
-- **Real-time candlestick charts** with volume (HTML5 Canvas)
-- **Watchlist** with autocomplete search (70+ stocks)
+- **Real-time candlestick charts** with volume
+- **Watchlist** with autocomplete search
 - **Drag-to-reorder** watchlist items
-- **Price change animations** (green/red flash)
+- **Price change animations**
 - **Keyboard shortcuts** for power users
 
 ### Technical Stack
@@ -29,9 +29,9 @@ A full-stack real-time stock market dashboard with AI-powered predictions, risk 
 | Layer          | Technology                               |
 | -------------- | ---------------------------------------- |
 | **Frontend**   | React 18, TypeScript, Vite, Tailwind CSS |
-| **Charts**     | HTML5 Canvas (custom)                    |
+| **Charts**     | HTML5 Canvas                             |
 | **State**      | Zustand + TanStack Query                 |
-| **Backend**    | FastAPI (Python)                         |
+| **Backend**    | FastAPI                                  |
 | **Database**   | PostgreSQL + TimescaleDB                 |
 | **Cache**      | Redis                                    |
 | **ML**         | XGBoost, scikit-learn                    |
@@ -90,7 +90,7 @@ stock-market-dashboard/
 ### 1. Clone & Configure
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/EvanTLY/Stock-Market-Dashboard
 cd stock-market-dashboard
 
 # Copy environment template
@@ -139,9 +139,9 @@ docker compose run --rm ml-worker python app/ml/run_worker.py predict
 ```bash
 cd frontend
 npm install
-npm run dev          # Dev server with hot reload
-npm run build        # Production build
-npm run lint         # ESLint
+npm run dev
+npm run build
+npm run lint
 ```
 
 ### Backend Development
