@@ -93,12 +93,6 @@ stock-market-dashboard/
 git clone https://github.com/EvanTLY/Stock-Market-Dashboard
 cd stock-market-dashboard
 
-# Copy environment template
-cp .env.example .env
-
-# Edit .env with your API keys
-# POLYGON_API_KEY=your_key_here
-# ALPHA_VANTAGE_API_KEY=your_key_here (optional)
 ```
 
 ### 2. Start with Docker
