@@ -1,0 +1,622 @@
+# Byte Order Mark
+# -----------------
+
+# Dependency directories
+# ----------------------
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+# -------------
+dist/
+build/
+*.egg-info/
+*.egg/
+*.whl
+
+# Python
+# ------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+.env
+venv/
+ENV/
+env.bak/
+venv.bak/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# IDE/Editor
+# ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Environment files
+# -----------------
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+
+# Logs
+# ----
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Testing
+# -------
+coverage/
+.nyc_output/
+
+# Docker
+# ------
+.docker/
+docker-compose.override.yml
+
+# Database
+# --------
+*.sqlite
+*.sqlite3
+*.db
+
+# ML Models
+# ---------
+*.joblib
+*.pkl
+*.model
+*.h5
+*.onnx
+ml/models/
+
+# IDE specific
+# ------------
+.vscode/launch.json
+.vscode/settings.json
+
+# OS generated
+# ------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Terraform
+# ---------
+*.tfstate
+*.tfstate.*
+.tfplan
+
+# Vercel/Netlify
+# --------------
+.vercel
+.netlify
+
+# Turbo
+# -----
+.turbo
+
+# Temporary files
+# ---------------
+*.tmp
+*.temp
+.tmp/
+.temp/
+
+# Cache
+# -----
+.cache/
+*.cache
+
+# Profiling
+# ---------
+*.prof
+
+# TypeScript
+# ----------
+*.tsbuildinfo
+
+# Yarn
+# ----
+.yarn/cache
+.yarn/install-state.gz
+.yarn/unplugged
+
+# pnpm
+# ----
+.pnpm-store/
+
+# Bun
+# ---
+.bun/
+
+# Supabase
+# --------
+.supabase/
+
+# Prisma
+# ------
+prisma/migrations/
+
+# Supabase local dev
+# ------------------
+.supabase/
+
+# Vite
+# ----
+.env.*.local
+
+# Playwright
+# ----------
+playwright-report/
+test-results/
+
+# Cypress
+# -------
+cypress/videos/
+cypress/screenshots/
+
+# Storybook
+# ---------
+storybook-static/
+
+# Generated docs
+# --------------
+docs/api/
+docs/generated/
+
+# Local SSL certificates
+# ----------------------
+*.pem
+*.key
+*.crt
+*.csr
+
+# Kubernetes
+# ----------
+*.kubeconfig
+kubeconfig
+
+# Terragrunt
+# ----------
+.terragrunt-cache/
+
+# Pulumi
+# ------
+pulumi/.pulumi/
+
+# Serverless
+# ----------
+.serverless/
+
+# SAM
+# ---
+.aws-sam/
+
+# CDK
+# ---
+.cdk.out/
+
+# AWS CDK
+# -------
+.cdk.context.json
+
+# Helm
+# ----
+helm/*.lock
+
+# Kustomize
+# ---------
+kustomization.yaml
+
+# ArgoCD
+# ------
+argocd/
+
+# Flux
+# ----
+.flux/
+
+# Skaffold
+# --------
+skaffold.yaml
+
+# Tilt
+# ----
+.tiltfile
+
+# Garden
+# ------
+.garden/
+
+# Okteto
+# ------
+.okteto/
+
+# DevSpace
+# --------
+.devspace/
+
+# Telepresence
+# ------------
+.telepresence/
+
+# Draft
+# -----
+.draft/
+
+# Helmfile
+# --------
+helmfile.yaml
+
+# Kustomize
+# ---------
+kustomization.yaml
+
+# Helm
+# ----
+charts/
+
+# Kustomize
+# ---------
+kustomization.yaml
+
+# Kubeval
+# -------
+kubeval/
+
+# Kubeconform
+# -----------
+kubeconform/
+
+# Kube-linter
+# -----------
+.kube-linter.yaml
+
+# Kubectl
+# -------
+.kube/
+
+# Minikube
+# --------
+.minikube/
+
+# Kind
+# ----
+.kind/
+
+# K3d
+# ---
+.k3d/
+
+# K3s
+# ---
+.k3s/
+
+# MicroK8s
+# --------
+.microk8s/
+
+# K0s
+# ---
+.k0s/
+
+# Rancher
+# -------
+.rancher/
+
+# RKE
+# ---
+.rke/
+
+# RKE2
+# ----
+.rke2/
+
+# K3s
+# ---
+.k3s/
+
+# K3d
+# ---
+.k3d/
+
+# Kind
+# ----
+.kind/
+
+# Minikube
+# --------
+.minikube/
+
+# MicroK8s
+# --------
+.microk8s/
+
+# K0s
+# ---
+.k0s/
+
+# Rancher
+# -------
+.rancher/
+
+# RKE
+# ---
+.rke/
+
+# RKE2
+# ----
+.rke2/
+
+# K3s
+# ---
+.k3s/
+
+# K3d
+# ---
+.k3d/
+
+# Kind
+# ----
+.kind/
+
+# Minikube
+# --------
+.minikube/
+
+# MicroK8s
+# --------
+.microk8s/
+
+# K0s
+# ---
+.k0s/
+
+# Rancher
+# -------
+.rancher/
+
+# RKE
+# ---
+.rke/
+
+# RKE2
+# ----
+.rke2/
+
+# Kubernetes
+# ----------
+.kube/
+
+# Helm
+# ----
+charts/
+
+# Kustomize
+# ---------
+kustomization.yaml
+
+# Helmfile
+# --------
+helmfile.yaml
+
+# Kustomize
+# ---------
+kustomization.yaml
+
+# Flux
+# ----
+.flux/
+
+# ArgoCD
+# ------
+argocd/
+
+# Flagger
+# -------
+flagger/
+
+# KEDA
+# ----
+keda/
+
+# Cert-manager
+# ------------
+cert-manager/
+
+# External-dns
+# ------------
+external-dns/
+
+# Ingress-nginx
+# -------------
+ingress-nginx/
+
+# Prometheus
+# ----------
+prometheus/
+
+# Grafana
+# -------
+grafana/
+
+# Loki
+# ----
+loki/
+
+# Tempo
+# ----
+tempo/
+
+# Jaeger
+# ------
+jaeger/
+
+# Zipkin
+# ------
+zipkin/
+
+# OpenTelemetry
+# -------------
+opentelemetry/
+
+# Elastic
+# -------
+elastic/
+
+# Logstash
+# --------
+logstash/
+
+# Kibana
+# ------
+kibana/
+
+# Filebeat
+# --------
+filebeat/
+
+# Metricbeat
+# ----------
+metricbeat/
+
+# Packetbeat
+# ----------
+packetbeat/
+
+# Heartbeat
+# ---------
+heartbeat/
+
+# Auditbeat
+# ---------
+auditbeat/
+
+# Functionbeat
+# ------------
+functionbeat/
+
+# Journalbeat
+# -----------
+journalbeat/
+
+# Winlogbeat
+# ----------
+winlogbeat/
+
+# Auditbeat
+# ---------
+auditbeat/
+
+# Metricbeat
+# ----------
+metricbeat/
+
+# Filebeat
+# --------
+filebeat/
+
+# Heartbeat
+# ---------
+heartbeat/
+
+# Auditbeat
+# ---------
+auditbeat/
+
+# Functionbeat
+# ------------
+functionbeat/
+
+# Journalbeat
+# -----------
+journalbeat/
+
+# Winlogbeat
+# ----------
+winlogbeat/
+
+# Elastic-agent
+# -------------
+elastic-agent/
+
+# Fleet
+# -----
+fleet/
+
+# ECK
+# ---
+eck/
+
+# ECE
+# ---
+ece/
+
+# ECK
+# ---
+eck/
+
+# Elastic Cloud
+# -------------
+elastic-cloud/
+
+# Elastic Enterprise Search
+# -------------------------
+enterprise-search/
+
+# Elastic Observability
+# ----------------------
+observability/
+
+# Elastic Security
+# ------------------
+security/
+
+# Elastic Stack
+# -------------
+elastic-stack/
+
+# Elastic Common Schema
+# ---------------------
+ecs/
+
+# Elastic Common Schema
+# ---------------------
+ecs/
+
+# Elastic Common Schema
+# ---------------------
+ecs/

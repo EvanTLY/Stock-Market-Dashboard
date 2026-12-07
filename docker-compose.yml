@@ -1,0 +1,124 @@
+services:
+  # -------------------------------------------------------
+  # PostgreSQL database
+  # -------------------------------------------------------
+  db:
+    image: postgres:15-alpine
+    container_name: stockdb
+    environment:
+      POSTGRES_USER: stockuser
+      POSTGRES_PASSWORD: stockpass
+      POSTGRES_DB: stockdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - timescaledb_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stockuser -d stockdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - stocknet
+
+  # -------------------------------------------------------
+  # Redis
+  # -------------------------------------------------------
+  redis:
+    image: redis:alpine
+    container_name: stockredis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - stocknet
+
+  # -------------------------------------------------------
+  # Backend API
+  # -------------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: stockbackend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+psycopg2://stockuser:stockpass@db:5432/stockdb
+      - REDIS_URL=redis://redis:6379/0
+      - POLYGON_API_KEY=${POLYGON_API_KEY}
+      - ALPHA_VANTAGE_API_KEY=${ALPHA_VANTAGE_API_KEY}
+      - SECRET_KEY=change-me-in-production
+      - APP_ENV=development
+      - APP_DEBUG=true
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - stocknet
+    volumes:
+      - ml_models:/app/app/ml/models
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+  # -------------------------------------------------------
+  # Scheduler Worker (runs periodic ETL)
+  # -------------------------------------------------------
+  scheduler:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.ml
+    container_name: stockscheduler
+    environment:
+      - DATABASE_URL=postgresql+psycopg2://stockuser:stockpass@db:5432/stockdb
+      - REDIS_URL=redis://redis:6379/0
+      - POLYGON_API_KEY=${POLYGON_API_KEY}
+      - ALPHA_VANTAGE_API_KEY=${ALPHA_VANTAGE_API_KEY}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - stocknet
+    command: python -c "from app.worker.scheduler import start_scheduler, shutdown_scheduler; import asyncio; start_scheduler(); print('[scheduler] Running...'); asyncio.get_event_loop().run_forever()"
+
+  # -------------------------------------------------------
+  # ML Worker (runs model training & predictions)
+  # -------------------------------------------------------
+  ml-worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.ml
+    container_name: stockmlworker
+    environment:
+      - DATABASE_URL=postgresql+psycopg2://stockuser:stockpass@db:5432/stockdb
+      - REDIS_URL=redis://redis:6379/0
+      - POLYGON_API_KEY=${POLYGON_API_KEY}
+      - ALPHA_VANTAGE_API_KEY=${ALPHA_VANTAGE_API_KEY}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - stocknet
+    volumes:
+      - ml_models:/app/app/ml/models
+    command: python app/ml/run_worker.py train
+
+networks:
+  stocknet:
+    driver: bridge
+
+volumes:
+  timescaledb_data:
+  redis_data:
+  ml_models:

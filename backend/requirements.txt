@@ -1,0 +1,45 @@
+# Core framework
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+
+# Database & async
+sqlalchemy==2.0.29
+psycopg2-binary==2.9.9
+alembic==1.13.1
+
+# Redis & caching
+redis==5.0.1
+
+# HTTP client for market data APIs
+httpx==0.26.0
+
+# WebSocket client for Polygon.io
+websockets==12.0
+
+# Scheduler for background jobs
+apscheduler==3.10.4
+
+# Data processing
+pandas==2.2.2
+numpy==1.26.4
+
+# ML libraries
+scikit-learn==1.4.2
+xgboost==2.1.1
+lightgbm==4.3.0
+joblib==1.4.0
+
+# TA-Lib is optional - requires system install (apt-get install ta-lib)
+# We use pandas fallback if not available
+# ta-lib==0.6.0
+
+# Configuration
+python-dotenv==1.0.1
+pydantic-settings==2.2.1
+
+# Security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# Utilities
+python-dateutil==2.9.0.post0
